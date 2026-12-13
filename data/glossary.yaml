@@ -300,6 +300,7 @@ terms:
       - { book: fundamental-software-architecture, chapter: 7 }
       - { book: building-microservices, chapter: 9 }
       - { book: building-microservices, chapter: 12 }
+      - { book: kleppmann-ddia-2, chapter: 2 }
     related: [fitness-function, least-worst-architecture, slo]
 
   - id: architectural-thinking
@@ -432,6 +433,7 @@ terms:
     chapters:
       - { book: fundamental-software-architecture, chapter: 4 }
       - { book: fundamental-software-architecture, chapter: 5 }
+      - { book: kleppmann-ddia-2, chapter: 2 }
     related: [architecture-characteristics]
 
   - id: fitness-function
@@ -1323,6 +1325,7 @@ terms:
       - { book: learning-domain-driver-design, chapter: 11 }
       - { book: learning-domain-driver-design, chapter: 13 }
       - { book: building-microservices, chapter: 13 }
+      - { book: kleppmann-ddia-2, chapter: 3 }
     related: [domain-event, cqrs]
 
   - id: service-layer
@@ -1375,6 +1378,7 @@ terms:
       - { book: learning-domain-driver-design, chapter: 10 }
       - { book: learning-domain-driver-design, chapter: 16 }
       - { book: building-microservices, chapter: 13 }
+      - { book: kleppmann-ddia-2, chapter: 3 }
     related: [read-model, event-sourcing, polyglot-persistence, ports-and-adapters]
 
   - id: read-model
@@ -1389,6 +1393,7 @@ terms:
     chapters:
       - { book: learning-domain-driver-design, chapter: 8 }
       - { book: learning-domain-driver-design, chapter: 12 }
+      - { book: kleppmann-ddia-2, chapter: 3 }
     related: [cqrs, event-sourcing]
 
   - id: polyglot-persistence
@@ -1847,6 +1852,7 @@ terms:
       отсутствие состояния между вызовами.
     chapters:
       - { book: building-microservices, chapter: 8 }
+      - { book: kleppmann-ddia-2, chapter: 1 }
 
   - id: progressive-delivery
     name: Поэтапная доставка
@@ -1957,6 +1963,7 @@ terms:
       фактический показатель, по которому проверяют выполнение SLO.
     chapters:
       - { book: building-microservices, chapter: 10 }
+      - { book: kleppmann-ddia-2, chapter: 2 }
     related: [error-budget, architecture-characteristics]
 
   - id: error-budget
@@ -2071,6 +2078,7 @@ terms:
     chapters:
       - { book: building-microservices, chapter: 12 }
       - { book: building-microservices, chapter: 17 }
+      - { book: kleppmann-ddia-2, chapter: 2 }
     related: [circuit-breaker, bulkhead, chaos-engineering, graceful-degradation]
 
   - id: graceful-degradation
@@ -2492,6 +2500,7 @@ terms:
     chapters:
       - { book: brooks-mythical-man-month, chapter: 16 }
       - { book: brooks-mythical-man-month, chapter: 17 }
+      - { book: kleppmann-ddia-2, chapter: 1 }
     related: [software-reuse, silver-bullet]
 
   - id: rapid-prototyping
@@ -2576,6 +2585,7 @@ terms:
       разбросанные по десяткам систем.
     chapters:
       - { book: kleppmann-ddia-2, chapter: 1 }
+      - { book: kleppmann-ddia-2, chapter: 3 }
     related: [etl, data-lake, oltp-olap]
 
   - id: data-lake
@@ -2634,3 +2644,326 @@ terms:
     chapters:
       - { book: kleppmann-ddia-2, chapter: 1 }
     related: [data-intensive-application]
+
+  - id: htap
+    name: HTAP
+    aliases: [Hybrid transactional and analytical processing, Гибридная транзакционная и аналитическая обработка]
+    summary: >
+      Одна система поддерживает и быстрые операции с отдельными записями, и
+      аналитические запросы по большим наборам данных. Приложению не нужно
+      выгружать данные в отдельную систему, чтобы выполнять такие запросы.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [oltp-olap, data-warehouse]
+
+  - id: reverse-etl
+    name: Обратный ETL
+    aliases: [Reverse ETL]
+    summary: >
+      Передача результатов аналитики обратно в операционные системы. Например,
+      рекомендации, рассчитанные в системе аналитики, передают в приложение,
+      которое показывает их пользователю.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [etl, data-warehouse, oltp-olap]
+
+  - id: self-hosting
+    name: Самостоятельное размещение
+    aliases: [Self-hosting, Self-hosted]
+    summary: >
+      Команда сама устанавливает и обслуживает ПО: обновляет его, следит за
+      работоспособностью и восстанавливает после сбоев. Инфраструктура может
+      быть собственной или арендованной в облаке.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [buy-versus-build, cloud-native]
+
+  - id: object-storage
+    name: Объектное хранилище
+    aliases: [Object storage]
+    summary: >
+      Хранилище, в котором файлы читают и записывают как объекты по ключам.
+      Сервис сам распределяет их по машинам и скрывает от приложения, на
+      каких дисках лежат данные.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [data-lake, cloud-native, storage-compute-separation]
+
+  - id: storage-compute-separation
+    name: Разделение хранения и вычислений
+    aliases: [Separation of storage and compute, Storage-compute separation]
+    summary: >
+      Данные живут в отдельном сервисе хранения, а вычислительные узлы
+      обращаются к нему по сети. Ёмкость хранилища и мощность вычислений можно
+      менять независимо.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [cloud-native, object-storage, distributed-system]
+
+  - id: distributed-system
+    name: Распределённая система
+    aliases: [Распределённые системы, Distributed system]
+    summary: >
+      Система, чьи части работают на разных машинах и взаимодействуют по
+      сети. Можно добавить ресурсы или пережить потерю части узлов, но
+      приходится учитывать задержки, разрывы связи и частичные сбои.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+    related: [microservices, resilience, shared-nothing]
+
+  - id: materialized-view
+    name: Материализованное представление
+    aliases: [Materialized view, Материализация]
+    summary: >
+      Сохранённый результат запроса или преобразования. Его можно читать
+      без повторного вычисления, но при изменении исходных данных нужно
+      обновлять сохранённый результат.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 1 }
+      - { book: kleppmann-ddia-2, chapter: 2 }
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [system-of-record, read-model, data-denormalization]
+
+  - id: response-time
+    name: Время отклика
+    aliases: [Response time]
+    summary: >
+      Время от отправки запроса до получения ответа, измеренное на стороне
+      клиента. Включает передачу по сети, ожидание в очереди и обработку.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [throughput, percentiles, tail-latency]
+
+  - id: percentiles
+    name: Процентили
+    aliases: [Процентиль, Перцентили, Перцентиль, Percentiles]
+    summary: >
+      Пороги в распределении измерений: если p95 равен 1,5 секунды, примерно
+      95% запросов уложились в это время. Для общего p95 по нескольким машинам
+      объединяют совместимые гистограммы и считают его заново.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [response-time, tail-latency, slo]
+
+  - id: tail-latency
+    name: Хвостовые задержки
+    aliases: [Хвостовая задержка, Tail latency]
+    summary: >
+      Время отклика небольшой доли самых медленных запросов. Чтобы видеть
+      такие задержки, смотрят на верхние процентили, например p99 и p99,9.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [response-time, percentiles, slo]
+
+  - id: throughput
+    name: Пропускная способность
+    aliases: [Throughput]
+    summary: >
+      Сколько работы система выполняет за единицу времени: например,
+      сколько запросов обрабатывает в секунду. При неизменных ресурсах
+      пропускная способность не может расти бесконечно.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [response-time, scalability]
+
+  - id: reliability
+    name: Надёжность
+    aliases: [Reliability]
+    summary: >
+      Способность системы продолжать выполнять свою функцию правильно даже
+      при неполадках. Сам по себе ответ сервиса не доказывает, что сервис
+      надёжен: важно и то, что он вернул.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [resilience, architecture-characteristics, slo]
+
+  - id: shared-nothing
+    name: Архитектура без общих ресурсов
+    aliases: [Shared-nothing, Shared nothing]
+    summary: >
+      Каждый узел использует свои процессоры, память и диски, а согласование
+      идёт по сети. Можно добавлять узлы, но системе нужно уметь распределять
+      между ними данные и работу.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [distributed-system, scalability]
+
+  - id: maintainability
+    name: Удобство сопровождения
+    aliases: [Сопровождаемость, Maintainability]
+    summary: >
+      Насколько легко поддерживать работу системы и менять её после выпуска.
+      Это зависит от удобства эксплуатации, понятности устройства системы и
+      того, насколько просто приспособить её к новым требованиям.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 2 }
+    related: [architecture-characteristics, observability, technical-debt]
+
+  - id: data-normalization
+    name: Нормализация
+    aliases: [Нормализация данных, Data normalization]
+    summary: >
+      Общие сведения хранят в одном месте, а остальные записи ссылаются
+      на них по идентификатору. Так проще обновлять данные, но при чтении может
+      понадобиться соединение записей.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [data-denormalization, relational-model]
+
+  - id: data-denormalization
+    name: Денормализация
+    aliases: [Денормализация данных, Data denormalization]
+    summary: >
+      Данные дублируют или заранее соединяют, чтобы упростить чтение. Копии
+      занимают место, и при изменениях их надо обновлять.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [data-normalization, materialized-view, one-big-table]
+
+  - id: relational-model
+    name: Реляционная модель
+    aliases: [Реляционная модель данных, Relational model]
+    summary: >
+      Данные хранятся как отношения, которые обычно представляют таблицами
+      со строками и столбцами. Чтобы собрать данные из нескольких таблиц,
+      запрос может соединить строки по ключам.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [document-model, data-normalization, orm]
+
+  - id: document-model
+    name: Документная модель
+    aliases: [Документная модель данных, Document model]
+    summary: >
+      Связанные поля и вложенные записи хранят в одном документе, например
+      JSON. Это удобно, если данные обычно читают вместе и между
+      документами мало связей.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [relational-model, schema-on-read-write, data-denormalization]
+
+  - id: orm
+    name: ORM
+    aliases: [Object-relational mapping, Объектно-реляционное отображение]
+    summary: >
+      Сопоставление объектов программы со строками реляционной базы.
+      Уменьшает объём кода для чтения и записи, но может скрывать дорогие
+      запросы, например отдельную загрузку автора для каждого комментария.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [relational-model, active-record]
+
+  - id: schema-on-read-write
+    name: Схема при чтении и при записи
+    aliases: [Схема при чтении, Схема при записи, Schema-on-read, Schema-on-write]
+    summary: >
+      При схеме на запись данные проверяют перед сохранением. При схеме на
+      чтение формат загруженных данных интерпретирует читатель: например,
+      приложение само решает, как обработать отсутствующее поле.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [relational-model, document-model]
+
+  - id: star-schema
+    name: Схема «звезда»
+    aliases: [Звездообразная схема, Star schema]
+    summary: >
+      Аналитическая схема, где таблица фактов напрямую ссылается на таблицы
+      измерений. Например, строка продажи указывает на товар, магазин и дату.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [snowflake-schema, one-big-table, data-warehouse]
+
+  - id: snowflake-schema
+    name: Схема «снежинка»
+    aliases: [Схема-снежинка, Snowflake schema]
+    summary: >
+      Вариант звезды, в котором измерения делят на дополнительные таблицы.
+      Например, категорию выносят из таблицы товаров; для отчёта по категориям
+      понадобятся дополнительные соединения.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [star-schema, one-big-table, data-normalization, data-warehouse]
+
+  - id: one-big-table
+    name: Одна большая таблица
+    aliases: [OBT, One Big Table]
+    summary: >
+      Факты и описания измерений хранят в одной широкой таблице. Чтение
+      обходится без соединений с таблицами измерений, но данные занимают
+      больше места.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [star-schema, snowflake-schema, data-denormalization, data-warehouse]
+
+  - id: property-graph
+    name: Граф свойств
+    aliases: [Property graph, Граф с атрибутами]
+    summary: >
+      Модель данных с вершинами и направленными рёбрами. Свойства можно
+      хранить и на вершинах, и на рёбрах: например, у связи сотрудника с
+      компанией указать дату начала работы.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [cypher, rdf]
+
+  - id: cypher
+    name: Cypher
+    summary: >
+      Декларативный язык запросов к графам свойств. В запросе можно описать
+      путь заранее неизвестной длины, например цепочку родительских категорий.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [property-graph, sparql, datalog]
+
+  - id: rdf
+    name: RDF
+    aliases: [Resource Description Framework]
+    summary: >
+      Модель данных, где факт записывается тройкой «субъект — предикат —
+      объект». Например, тройка сообщает, что человек родился в определённом
+      городе; по таким тройкам можно строить граф связей.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [sparql, property-graph]
+
+  - id: sparql
+    name: SPARQL
+    aliases: [SPARQL Protocol and RDF Query Language]
+    summary: >
+      Язык запросов к данным в модели RDF. Запрос задаёт шаблоны троек и
+      возвращает значения, которые подходят под эти шаблоны.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [rdf, cypher]
+
+  - id: datalog
+    name: Datalog
+    summary: >
+      Декларативный язык, в котором запросы строят из фактов и правил.
+      Рекурсивное правило позволяет, например, пройти по цепочке уровней
+      каталога неизвестной длины.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [relational-model, cypher]
+
+  - id: graphql
+    name: GraphQL
+    summary: >
+      Язык запросов к API, в котором клиент описывает нужные поля и
+      вложенную структуру ответа. Он не требует графовой базы: сервер может
+      собрать ответ из любого хранилища.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [document-model, relational-model]
+
+  - id: dataframe
+    name: DataFrame
+    aliases: [Фрейм данных, Таблица DataFrame]
+    summary: >
+      Табличная структура для анализа и преобразования данных. Над ней
+      выполняют фильтрацию, группировку и соединения, а при необходимости
+      преобразуют в числовую матрицу для обучения модели.
+    chapters:
+      - { book: kleppmann-ddia-2, chapter: 3 }
+    related: [oltp-olap, relational-model]
